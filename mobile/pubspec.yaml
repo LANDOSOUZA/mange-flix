@@ -35,6 +35,11 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
 
+  # Usado pra fazer as requisições HTTP (POST/GET) pra API Django
+  http: ^1.2.2
+  # Usado pra guardar o token JWT no dispositivo entre as telas
+  shared_preferences: ^2.3.3
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
