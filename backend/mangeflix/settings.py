@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     # Bibliotecas de terceiros
     "rest_framework",
     "rest_framework_simplejwt",
+    "corsheaders",
     # Apps do projeto
     "filmes",
     "usuarios",
@@ -47,6 +48,8 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    # Precisa vir antes do CommonMiddleware, e o mais em cima possível
+    "corsheaders.middleware.CorsMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -152,3 +155,8 @@ SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(hours=1),
     "REFRESH_TOKEN_LIFETIME": timedelta(days=1),
 }
+
+# django-cors-headers — libera o navegador (Chrome/Edge) a chamar essa API
+# de outra origem (o app Flutter Web roda em outra porta, tipo localhost:5000).
+# Liberado geral só porque é ambiente de desenvolvimento/atividade de aula.
+CORS_ALLOW_ALL_ORIGINS = True
