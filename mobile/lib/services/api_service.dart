@@ -11,15 +11,14 @@ class ApiException implements Exception {
 }
 
 class ApiService {
-  /// IMPORTANTE: esse endereço depende de onde o backend Django está
-  /// rodando e de onde o app Flutter está sendo executado:
-  /// - Rodando o app no Chrome, Windows, ou no emulador iOS: use 127.0.0.1.
-  /// - Rodando no emulador Android: troque para 10.0.2.2 (é como o
-  ///   emulador do Android enxerga o localhost da sua máquina).
-  /// - Rodando num celular físico: troque pelo IP da sua máquina na rede
-  ///   local (ex: 192.168.0.10) e garanta que o Django está rodando com
-  ///   `python manage.py runserver 0.0.0.0:8000`.
-  static const String _baseUrl = 'http://127.0.0.1:8000/api';
+  /// Endereço da API Django. Por padrão aponta para o servidor publicado na
+  /// AWS (Lightsail). Para testar com o backend na própria máquina, rode:
+  ///   flutter run -d chrome --dart-define=API_URL=http://127.0.0.1:8000/api
+  /// (emulador Android: http://10.0.2.2:8000/api).
+  static const String _baseUrl = String.fromEnvironment(
+    'API_URL',
+    defaultValue: 'http://54.232.145.168/apm/api',
+  );
 
   static const _chaveAccessToken = 'access_token';
   static const _chaveRefreshToken = 'refresh_token';
