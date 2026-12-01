@@ -34,6 +34,12 @@ ALLOWED_HOSTS = [
 ]
 
 
+# No servidor, a API fica em /apm (o nginx tira esse prefixo antes de repassar).
+# Com isso, o Django monta os links e formularios ja com o /apm.
+# Na maquina local, sem a variavel, continua tudo igual.
+FORCE_SCRIPT_NAME = os.environ.get("DJANGO_SCRIPT_NAME") or None
+
+
 # Application definition
 
 INSTALLED_APPS = [
